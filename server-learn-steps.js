@@ -22,7 +22,9 @@ app.set('views', './views');
 //   <button type="submit">제출</button>
 // </form>
 // ---
-
+app.get('/', (req, res) => {
+    res.redirect('/level1');
+});
 app.get('/level1', (req, res) => {
     res.render('form-level-01'); 
 });
@@ -30,6 +32,8 @@ app.get('/level1', (req, res) => {
 app.get('/submit-get', (req, res) => {
     // URL: /submit-get?username=nodejs
     const username = req.query.username;
+    console.log(username);
+    console.log(req.query);
     res.send(`<h1>Level 1: GET 요청 성공!</h1>
               <p>환영합니다, ${username}님!</p>`);
 });
